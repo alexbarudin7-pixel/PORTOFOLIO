@@ -1,1044 +1,1246 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DYZZ. | Senior Full-Stack Developer & Cloud Architect</title>
+  <title>Dapur Zaitun — Rumah Makan Hangat & Hidangan Nusantara Modern</title>
 
-  <!-- Google Fonts: Space Grotesk & Poppins -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Fraunces (Editorial Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            obsidian: '#0a0a0a',
-            surface: '#111115',
-            neonPurple: '#8b5cf6',
-            neonGreen: '#00ff88',
+            cream: {
+              base: '#F7F2E8',
+              soft: '#EFE8DA',
+              card: '#FFFDF9',
+              border: '#E2D7C3',
+            },
+            terracotta: {
+              DEFAULT: '#B85D3B',
+              dark: '#944528',
+              soft: '#F4E4DC',
+            },
+            olive: {
+              DEFAULT: '#4D5D3E',
+              dark: '#35412A',
+              soft: '#E7ECE2',
+            },
+            wood: {
+              DEFAULT: '#6E4730',
+              dark: '#2A211B',
+              muted: '#6B5D53',
+            }
           },
           fontFamily: {
-            display: ['"Space Grotesk"', 'sans-serif'],
-            sans: ['Poppins', 'sans-serif'],
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           boxShadow: {
-            purpleGlow: '0 0 25px rgba(139, 92, 246, 0.45)',
-            greenGlow: '0 0 25px rgba(0, 255, 136, 0.35)',
+            editorial: '0 18px 45px -20px rgba(42, 33, 27, 0.16)',
+            warm: '0 10px 28px -10px rgba(184, 93, 59, 0.28)',
           }
         }
       }
-    }
+    };
   </script>
 
   <style>
+    /* Custom Editorial Styling & Subtle Paper Grain */
     body {
-      background-color: #0a0a0a;
-      color: #f4f4f5;
-      overflow-x: hidden;
+      background-color: #F7F2E8;
+      color: #2A211B;
+      background-image: radial-gradient(rgba(110, 71, 48, 0.055) 1px, transparent 0);
+      background-size: 26px 26px;
     }
 
-    /* Subtle Tech Grid Background */
-    .bg-grid {
-      background-size: 48px 48px;
-      background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    .editorial-rule {
+      background: linear-gradient(90deg, rgba(184, 93, 59, 0.45), rgba(77, 93, 62, 0.35), transparent);
+      height: 1px;
     }
 
-    /* Glassmorphism Cards */
-    .glass {
-      background: rgba(18, 18, 24, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .glass-hover {
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .glass-hover:hover {
-      transform: translateY(-6px);
-      border-color: rgba(139, 92, 246, 0.45);
-      box-shadow: 0 18px 40px -15px rgba(139, 92, 246, 0.25);
-    }
-
-    /* Typing Cursor */
-    .cursor-blink {
-      display: inline-block;
-      width: 3px;
-      height: 1.1em;
-      background-color: #00ff88;
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: blink 0.85s infinite;
-    }
-    @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
-    }
-
-    /* Scroll Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Animated Progress Bar */
-    .skill-fill {
-      width: 0%;
-      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Custom Scrollbar */
+    /* Custom Scrollbar for Drawer & Lists */
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0a0a0a;
+      background: #EFE8DA;
     }
     ::-webkit-scrollbar-thumb {
-      background: #27272a;
+      background: #CBBBA3;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #8b5cf6;
+      background: #944528;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
   </style>
 </head>
-<body class="font-sans antialiased bg-obsidian bg-grid selection:bg-neonPurple selection:text-white">
+<body class="font-sans antialiased selection:bg-terracotta selection:text-cream-card">
 
-  <!-- Ambient Background Glows -->
-  <div class="fixed top-[-15%] left-[-10%] w-[520px] h-[520px] rounded-full bg-neonPurple/15 blur-[140px] pointer-events-none -z-10"></div>
-  <div class="fixed bottom-[-15%] right-[-10%] w-[520px] h-[520px] rounded-full bg-neonGreen/10 blur-[140px] pointer-events-none -z-10"></div>
-
-  <!-- 1. NAVBAR FIXED -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-white/5 bg-obsidian/80 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#home" class="font-display text-2xl font-bold tracking-tight flex items-center gap-1 group">
-        <span class="text-white">DYZZ</span><span class="text-neonGreen group-hover:text-neonPurple transition-colors">.</span>
+  <!-- ========================================================= -->
+  <!-- 1. NAVBAR RESPONSIF                                        -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-cream-base/90 backdrop-blur-md border-b border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#beranda" class="flex items-center gap-3 group shrink-0">
+        <span class="w-10 h-10 rounded-full bg-olive text-cream-card flex items-center justify-center font-display text-xl font-bold shadow-sm group-hover:bg-terracotta transition-colors">
+          Z
+        </span>
+        <div>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-wood-dark block leading-none">
+            Dapur Zaitun
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-wood-muted font-medium">
+            Rumah Makan &amp; Kopi
+          </span>
+        </div>
       </a>
 
-      <!-- Desktop Menu -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
-        <a href="#home" class="nav-link hover:text-white transition-colors">Home</a>
-        <a href="#about" class="nav-link hover:text-white transition-colors">About</a>
-        <a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a>
-        <a href="#experience" class="nav-link hover:text-white transition-colors">Experience</a>
-        <a href="#projects" class="nav-link hover:text-white transition-colors">Projects</a>
-        <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-wood-muted">
+        <a href="#beranda" class="hover:text-terracotta transition-colors">Beranda</a>
+        <a href="#menu" class="hover:text-terracotta transition-colors">Menu</a>
+        <a href="#suasana" class="hover:text-terracotta transition-colors">Suasana</a>
+        <a href="#lokasi" class="hover:text-terracotta transition-colors">Jam &amp; Lokasi</a>
+        <a href="#reservasi" class="hover:text-terracotta transition-colors">Reservasi</a>
       </nav>
 
-      <!-- Hire Me CTA & Mobile Toggle -->
-      <div class="flex items-center gap-4">
-        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-neonPurple text-white hover:bg-violet-500 shadow-purpleGlow transition-all duration-300 hover:scale-105">
-          <span>Hire Me</span>
+      <!-- Right Actions: Cart Drawer Button + Reservation CTA + Mobile Menu -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button
+          id="open-cart-btn"
+          type="button"
+          aria-label="Buka Keranjang Pesanan"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-cream-card hover:bg-cream-soft border border-cream-border text-wood-dark text-sm font-semibold transition-all shadow-sm"
+        >
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-terracotta"></i>
+          <span class="hidden sm:inline">Pesanan</span>
+          <span
+            id="cart-badge"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-terracotta text-cream-card text-xs font-bold"
+          >
+            0
+          </span>
+        </button>
+
+        <a
+          href="#reservasi"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-olive hover:bg-olive-dark text-cream-card text-sm font-semibold transition-all shadow-sm"
+        >
+          <span>Pesan Meja</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
         </a>
 
-        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg glass text-zinc-200 hover:text-neonGreen">
-          <i data-lucide="menu" class="w-6 h-6"></i>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Buka Menu Navigasi"
+          class="lg:hidden p-2.5 rounded-xl bg-cream-card border border-cream-border text-wood-dark hover:bg-cream-soft transition"
+        >
+          <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/10 px-6 py-6 space-y-4">
-      <a href="#home" class="block text-zinc-300 hover:text-neonGreen font-medium">Home</a>
-      <a href="#about" class="block text-zinc-300 hover:text-neonGreen font-medium">About</a>
-      <a href="#skills" class="block text-zinc-300 hover:text-neonGreen font-medium">Skills</a>
-      <a href="#experience" class="block text-zinc-300 hover:text-neonGreen font-medium">Experience</a>
-      <a href="#projects" class="block text-zinc-300 hover:text-neonGreen font-medium">Projects</a>
-      <a href="#contact" class="block text-zinc-300 hover:text-neonGreen font-medium">Contact</a>
-      <a href="#contact" class="inline-flex items-center justify-center w-full py-3 rounded-xl font-semibold bg-neonPurple text-white shadow-purpleGlow">
-        Hire Me
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream-card border-t border-cream-border px-4 py-4 space-y-2">
+      <a href="#beranda" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-wood-dark hover:bg-cream-soft">Beranda</a>
+      <a href="#menu" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-wood-dark hover:bg-cream-soft">Daftar Menu</a>
+      <a href="#suasana" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-wood-dark hover:bg-cream-soft">Keunggulan &amp; Suasana</a>
+      <a href="#lokasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-wood-dark hover:bg-cream-soft">Jam Buka &amp; Lokasi</a>
+      <a href="#reservasi" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-terracotta text-cream-card text-center mt-2">
+        Reservasi Meja Sekarang
       </a>
     </div>
   </header>
 
-  <!-- 2. HERO SECTION -->
-  <section id="home" class="min-h-screen pt-32 pb-20 flex items-center relative">
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
-      <!-- Left Content -->
-      <div class="lg:col-span-7 space-y-7 reveal active">
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass border border-neonGreen/30 text-xs font-medium text-neonGreen">
-          <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
-          <span>Available for Lead Roles & High-Impact Consulting</span>
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-white">
-          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple via-fuchsia-400 to-neonGreen">KANDIYAS YUSTIAN.A</span> — JUNIOR web Developer
-        </h1>
-
-        <div class="font-display text-xl sm:text-2xl font-semibold text-zinc-300 flex flex-wrap items-center gap-2">
-          <span class="text-zinc-500">Specialized in</span>
-          <span id="typed-role" class="text-neonGreen"></span><span class="cursor-blink"></span>
-        </div>
-
-        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
-          With over 3 month of production engineering experience, I architect resilient web ecosystems, cross-platform mobile applications, and fault-tolerant cloud infrastructure that scale cleanly from MVP to millions of active users.
-        </p>
-
-        <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-          <a href="#projects" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold bg-neonGreen text-obsidian hover:bg-emerald-300 shadow-greenGlow transition-all duration-300 hover:-translate-y-0.5">
-            <span>View My Work</span>
-            <i data-lucide="layers" class="w-4 h-4"></i>
-          </a>
-          <button onclick="downloadCV()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold glass text-white border border-neonPurple/50 hover:border-neonPurple hover:shadow-purpleGlow transition-all duration-300 hover:-translate-y-0.5">
-            <i data-lucide="download" class="w-4 h-4 text-neonPurple"></i>
-            <span>Download CV</span>
-          </button>
-        </div>
-
-        <!-- Key Career Stats -->
-        <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-white/10 max-w-xl">
-          <div>
-            <p class="font-display text-3xl sm:text-4xl font-bold text-white">8<span class="text-neonGreen">+</span></p>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Years Experience</p>
+  <!-- ========================================================= -->
+  <!-- 2. HERO SECTION                                           -->
+  <!-- ========================================================= -->
+  <section id="beranda" class="pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Editorial Left Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-olive-soft border border-olive/20 text-olive-dark text-xs font-semibold tracking-wide">
+            <i data-lucide="sprout" class="w-3.5 h-3.5 text-olive"></i>
+            <span>Bahan Segar Lokal • Resep Turun-Temurun</span>
           </div>
-          <div>
-            <p class="font-display text-3xl sm:text-4xl font-bold text-white">120<span class="text-neonPurple">+</span></p>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Projects Delivered</p>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-wood-dark leading-[1.12] tracking-tight">
+            Hangatnya Meja Makan, <span class="text-terracotta italic font-normal">Rasa</span> yang Selalu Dirindukan.
+          </h1>
+
+          <p class="text-wood-muted text-base sm:text-lg leading-relaxed max-w-xl">
+            Di <strong>Dapur Zaitun</strong>, kami meracik hidangan rumahan nusantara dengan sentuhan modern—dari iga bakar arang berempah, kopi sangrai pilihan, hingga camilan sore di sudut taman kayu yang teduh.
+          </p>
+
+          <!-- Primary CTAs: Reservasi Meja & Lihat Menu -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="#reservasi"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream-card font-semibold text-sm sm:text-base shadow-warm transition-all"
+            >
+              <i data-lucide="calendar-check" class="w-4 h-4"></i>
+              <span>Reservasi Meja</span>
+            </a>
+
+            <a
+              href="#menu"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-cream-card hover:bg-cream-soft text-wood-dark border border-cream-border font-semibold text-sm sm:text-base transition-all"
+            >
+              <span>Lihat Menu</span>
+              <i data-lucide="arrow-down" class="w-4 h-4 text-olive"></i>
+            </a>
           </div>
-          <div>
-            <p class="font-display text-3xl sm:text-4xl font-bold text-white">50<span class="text-neonGreen">+</span></p>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Global Clients</p>
+
+          <!-- Editorial Highlight Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-border max-w-lg">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-wood-dark">18+</p>
+              <p class="text-xs text-wood-muted mt-0.5">Menu Racikan Harian</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-terracotta">4.9 ★</p>
+              <p class="text-xs text-wood-muted mt-0.5">Ulasan Tamu Makan</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-olive-dark">09–22</p>
+              <p class="text-xs text-wood-muted mt-0.5">Buka Setiap Hari</p>
+            </div>
           </div>
         </div>
-      </div>
 
-      <!-- Right Profile Visual -->
-      <div class="lg:col-span-5 flex justify-center reveal active">
-        <div class="relative w-full max-w-md">
-          <!-- Decorative Neon Frame -->
-          <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-neonPurple via-transparent to-neonGreen opacity-70 blur-md"></div>
-          
-          <div class="relative glass rounded-3xl p-4 border border-white/15">
-            <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-zinc-900">
-              <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85" 
-                alt="Dyzz - Senior Full-Stack Developer" 
-                class="w-full h-full object-cover object-center grayscale-[15%] contrast-110 hover:scale-105 transition-transform duration-700"
+        <!-- Editorial Right Visual Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[2rem] overflow-hidden bg-cream-card border border-cream-border shadow-editorial p-3">
+            <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80"
+                alt="Suasana ruang makan hangat dengan pencahayaan alami dan meja kayu"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/900x675/EFE8DA/6E4730?text=Dapur+Zaitun'"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-wood-dark/55 via-transparent to-transparent"></div>
 
-              <!-- Floating Status Card -->
-              <div class="absolute bottom-4 left-4 right-4 glass rounded-2xl p-4 flex items-center justify-between border border-white/10">
+              <!-- Caption Overlay -->
+              <div class="absolute bottom-4 left-4 right-4 bg-cream-card/95 backdrop-blur-sm rounded-2xl p-4 border border-cream-border flex items-center justify-between gap-4">
                 <div>
-                  <p class="text-xs text-zinc-400">Current Focus</p>
-                  <p class="font-display text-sm font-semibold text-white">Distributed Systems & AI Apps</p>
+                  <p class="text-[11px] uppercase tracking-wider font-semibold text-terracotta">Signature Dish</p>
+                  <p class="font-display text-base sm:text-lg font-bold text-wood-dark">Iga Bakar Madu Rempah &amp; Nasi Jeruk</p>
                 </div>
-                <span class="px-3 py-1 rounded-lg bg-neonPurple/20 border border-neonPurple/40 text-neonPurple text-xs font-semibold">
-                  2017 — 2026
+                <span class="px-3 py-1.5 rounded-xl bg-olive-soft text-olive-dark font-semibold text-xs sm:text-sm shrink-0">
+                  Rp 68.000
                 </span>
               </div>
             </div>
           </div>
 
-          <!-- Floating Tech Pill Top-Right -->
-          <div class="hidden sm:flex items-center gap-2.5 glass px-4 py-2.5 rounded-2xl border border-neonGreen/30 shadow-greenGlow absolute -top-5 -right-5">
-            <i data-lucide="terminal" class="w-5 h-5 text-neonGreen"></i>
-            <span class="font-display text-xs font-semibold text-white">99.98% Uptime SLA</span>
+          <!-- Floating Note Card -->
+          <div class="hidden sm:flex items-center gap-3 absolute -top-4 -left-4 bg-cream-card border border-cream-border rounded-2xl px-4 py-3 shadow-editorial">
+            <div class="w-9 h-9 rounded-full bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-wood-dark">Bumbu Giling Segar</p>
+              <p class="text-[11px] text-wood-muted">Tanpa pengawet &amp; MSG berlebih</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ABOUT ME SECTION -->
-  <section id="about" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-5 reveal">
-          <div class="glass rounded-3xl p-8 border border-white/10 relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-36 h-36 bg-neonPurple/20 blur-3xl"></div>
-            <p class="font-display text-sm uppercase tracking-widest text-neonGreen font-semibold mb-3">Engineering Philosophy</p>
-            <h3 class="font-display text-2xl font-bold text-white mb-6 leading-snug">
-              "Clean architecture isn't over-engineering—it's respect for the engineers and users who rely on the system tomorrow."
-            </h3>
-            <div class="space-y-4 text-sm text-zinc-400">
-              <div class="flex items-center gap-3">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-neonGreen shrink-0"></i>
-                <span>End-to-end ownership from Figma wireframes to CI/CD clusters</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-neonGreen shrink-0"></i>
-                <span>Performance-first mindset with sub-second load benchmarks</span>
-              </div>
-              <div class="flex items-center gap-3">
-                <i data-lucide="check-circle-2" class="w-5 h-5 text-neonGreen shrink-0"></i>
-                <span>Mentored 25+ mid & junior engineers across agile product squads</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 space-y-6 reveal">
-          <div class="inline-flex items-center gap-2 text-neonPurple font-display text-sm font-semibold uppercase tracking-wider">
-            <span class="w-8 h-[2px] bg-neonPurple"></span>
-            <span>About Me</span>
-          </div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
-            Eight Years of Turning Complex Bottlenecks Into Elegant Software.
+  <!-- ========================================================= -->
+  <!-- 3. DAFTAR MENU INTERAKTIF & KERANJANG (LOCALSTORAGE)       -->
+  <!-- ========================================================= -->
+  <section id="menu" class="py-16 sm:py-24 bg-cream-soft/75 border-y border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading & Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-2">
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">Buku Menu</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-dark">
+            Pilihan Hidangan &amp; Seduhan
           </h2>
-          <p class="text-zinc-400 leading-relaxed">
-            My journey in software engineering began in <strong class="text-white">2017</strong> as a Junior Developer obsessed with semantic interfaces and clean JavaScript fundamentals. What started with crafting responsive web portals quickly evolved into full-stack system ownership as I dived deep into backend APIs, relational/NoSQL data modeling, and real-time architectures.
-          </p>
-          <p class="text-zinc-400 leading-relaxed">
-            Between <strong class="text-white">2018 and 2023</strong>, I progressed from Full-Stack Engineer to Senior Front-End Architect—spearheading design systems, micro-frontend migrations, and cross-platform Flutter applications for high-growth fintech and SaaS companies across Southeast Asia, Europe, and North America.
-          </p>
-          <p class="text-zinc-400 leading-relaxed">
-            Today, as a <strong class="text-neonGreen">Lead Developer</strong>, I bridge product strategy with hands-on technical execution—leading cross-functional teams, auditing cloud infrastructure, and shipping software built for long-term scale.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. SKILLS SECTION (ANIMATED PROGRESS BARS) -->
-  <section id="skills" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="text-neonGreen font-display text-sm font-semibold uppercase tracking-widest mb-2">Core Technical Stack</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Battle-Tested Technologies</h2>
-        <p class="text-zinc-400 mt-3 text-sm sm:text-base">
-          Deep production mastery across modern frontend frameworks, cross-platform mobile SDKs, backend runtimes, and serverless cloud ecosystems.
-        </p>
-      </div>
-
-      <div id="skills-grid" class="grid md:grid-cols-2 gap-6 reveal">
-        <!-- Skill 1 -->
-        <div class="glass rounded-2xl p-6 glass-hover">
-          <div class="flex justify-between items-center mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-neonGreen"></span>
-              <span class="font-display font-semibold text-white text-lg">HTML / CSS & Modern UI Architecture</span>
-            </div>
-            <span class="font-display font-bold text-neonGreen">95%</span>
-          </div>
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
-            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-neonPurple to-neonGreen" data-width="95%"></div>
-          </div>
-        </div>
-
-        <!-- Skill 2 -->
-        <div class="glass rounded-2xl p-6 glass-hover">
-          <div class="flex justify-between items-center mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-neonPurple"></span>
-              <span class="font-display font-semibold text-white text-lg">JavaScript (ES2026+) & TypeScript</span>
-            </div>
-            <span class="font-display font-bold text-neonPurple">92%</span>
-          </div>
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
-            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-neonPurple to-neonGreen" data-width="92%"></div>
-          </div>
-        </div>
-
-        <!-- Skill 3 -->
-        <div class="glass rounded-2xl p-6 glass-hover">
-          <div class="flex justify-between items-center mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-neonGreen"></span>
-              <span class="font-display font-semibold text-white text-lg">Flutter & Dart (iOS / Android)</span>
-            </div>
-            <span class="font-display font-bold text-neonGreen">90%</span>
-          </div>
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
-            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-neonPurple to-neonGreen" data-width="90%"></div>
-          </div>
-        </div>
-
-        <!-- Skill 4 -->
-        <div class="glass rounded-2xl p-6 glass-hover">
-          <div class="flex justify-between items-center mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-neonPurple"></span>
-              <span class="font-display font-semibold text-white text-lg">Python (FastAPI, Django & AI Pipelines)</span>
-            </div>
-            <span class="font-display font-bold text-neonPurple">88%</span>
-          </div>
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
-            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-neonPurple to-neonGreen" data-width="88%"></div>
-          </div>
-        </div>
-
-        <!-- Skill 5 -->
-        <div class="glass rounded-2xl p-6 glass-hover">
-          <div class="flex justify-between items-center mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-neonGreen"></span>
-              <span class="font-display font-semibold text-white text-lg">React & Next.js Ecosystem</span>
-            </div>
-            <span class="font-display font-bold text-neonGreen">90%</span>
-          </div>
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
-            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-neonPurple to-neonGreen" data-width="90%"></div>
-          </div>
-        </div>
-
-        <!-- Skill 6 -->
-        <div class="glass rounded-2xl p-6 glass-hover">
-          <div class="flex justify-between items-center mb-3">
-            <div class="flex items-center gap-3">
-              <span class="w-2.5 h-2.5 rounded-full bg-neonPurple"></span>
-              <span class="font-display font-semibold text-white text-lg">Firebase & Cloud Infrastructure</span>
-            </div>
-            <span class="font-display font-bold text-neonPurple">89%</span>
-          </div>
-          <div class="w-full h-2.5 bg-zinc-800/90 rounded-full overflow-hidden">
-            <div class="skill-fill h-full rounded-full bg-gradient-to-r from-neonPurple to-neonGreen" data-width="89%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. EXPERIENCE TIMELINE -->
-  <section id="experience" class="py-24 relative">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="text-neonPurple font-display text-sm font-semibold uppercase tracking-widest mb-2">Career Trajectory</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Professional Experience</h2>
-      </div>
-
-      <div class="relative border-l-2 border-zinc-800 ml-4 sm:ml-8 space-y-12">
-        <!-- Role 1 -->
-        <div class="relative pl-8 sm:pl-12 reveal">
-          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-obsidian border-4 border-neonGreen shadow-greenGlow"></span>
-          <div class="glass rounded-2xl p-6 sm:p-8 glass-hover">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-neonGreen/15 text-neonGreen border border-neonGreen/30">
-                2023 — Present
-              </span>
-              <span class="text-xs text-zinc-400 font-medium">AetherCloud Technologies • Remote / Singapore</span>
-            </div>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Lead Full-Stack Developer</h3>
-            <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed">
-              Directing technical architecture and a 14-engineer product squad building multi-tenant enterprise SaaS and real-time mobile platforms. Reduced API p95 latency by 46% and standardized CI/CD workflows across React, Python, and Firebase/GCP clusters.
-            </p>
-          </div>
-        </div>
-
-        <!-- Role 2 -->
-        <div class="relative pl-8 sm:pl-12 reveal">
-          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-obsidian border-4 border-neonPurple shadow-purpleGlow"></span>
-          <div class="glass rounded-2xl p-6 sm:p-8 glass-hover">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-neonPurple/15 text-neonPurple border border-neonPurple/30">
-                2020 — 2023
-              </span>
-              <span class="text-xs text-zinc-400 font-medium">NexaPay Digital • Jakarta</span>
-            </div>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Senior Front-End Developer</h3>
-            <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed">
-              Architected a unified component design system shared across 6 fintech web applications and led the Flutter mobile banking revamp, lifting user retention by 34% and achieving a 99.4% crash-free session rate.
-            </p>
-          </div>
-        </div>
-
-        <!-- Role 3 -->
-        <div class="relative pl-8 sm:pl-12 reveal">
-          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-obsidian border-4 border-neonGreen"></span>
-          <div class="glass rounded-2xl p-6 sm:p-8 glass-hover">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-zinc-200 border border-white/15">
-                2018 — 2020
-              </span>
-              <span class="text-xs text-zinc-400 font-medium">Vortex Labs Studio • Bandung</span>
-            </div>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Full-Stack Developer</h3>
-            <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed">
-              Designed, built, and deployed 35+ bespoke client web applications, REST/GraphQL microservices in Python & Node.js, and real-time analytics dashboards for e-commerce and logistics partners.
-            </p>
-          </div>
-        </div>
-
-        <!-- Role 4 -->
-        <div class="relative pl-8 sm:pl-12 reveal">
-          <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-obsidian border-4 border-zinc-600"></span>
-          <div class="glass rounded-2xl p-6 sm:p-8 glass-hover">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-400 border border-white/10">
-                2017 — 2018
-              </span>
-              <span class="text-xs text-zinc-400 font-medium">Kinetik Digital Agency • Surabaya</span>
-            </div>
-            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">Junior Web Developer</h3>
-            <p class="text-zinc-400 text-sm sm:text-base mt-3 leading-relaxed">
-              Developed pixel-accurate, accessible HTML5/CSS3/JavaScript interfaces, interactive landing pages, and custom CMS integrations while establishing automated testing habits early in my career.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. PROJECTS SECTION (6 FEATURED PROJECTS) -->
-  <section id="projects" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
-        <div>
-          <p class="text-neonGreen font-display text-sm font-semibold uppercase tracking-widest mb-2">Selected Works</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Featured Enterprise & Product Builds</h2>
-        </div>
-        <p class="text-zinc-400 text-sm max-w-md">
-          A curated selection of high-impact systems spanning real-time fintech, mobile ecosystems, AI workflows, and cloud telemetry.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Project 1 -->
-        <article class="glass rounded-3xl overflow-hidden flex flex-col glass-hover reveal group">
-          <div class="relative h-52 overflow-hidden bg-zinc-900">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="PulseMetrics Cloud Analytics" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-obsidian/80 text-neonGreen border border-neonGreen/40">SaaS Platform</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonGreen transition-colors">PulseMetrics Cloud Telemetry</h3>
-              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                Real-time distributed infrastructure observability suite processing 1.2M+ events per minute with anomaly alerts and custom SLA dashboards.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">React</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Python</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">WebSockets</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
-              <a href="https://example.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-neonPurple text-white hover:bg-violet-500 transition-colors">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold glass text-zinc-200 hover:border-neonGreen hover:text-neonGreen transition-colors">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="glass rounded-3xl overflow-hidden flex flex-col glass-hover reveal group">
-          <div class="relative h-52 overflow-hidden bg-zinc-900">
-            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="VaultPay SuperApp" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-obsidian/80 text-neonPurple border border-neonPurple/40">Mobile Fintech</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonPurple transition-colors">VaultPay Cross-Border Wallet</h3>
-              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                Biometric multi-currency mobile wallet with instant QR settlement, automated FX hedging, and encrypted peer-to-peer transfers.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Flutter</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Firebase</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Node.js</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
-              <a href="https://example.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-neonPurple text-white hover:bg-violet-500 transition-colors">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold glass text-zinc-200 hover:border-neonGreen hover:text-neonGreen transition-colors">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="glass rounded-3xl overflow-hidden flex flex-col glass-hover reveal group">
-          <div class="relative h-52 overflow-hidden bg-zinc-900">
-            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="SynthMind AI Studio" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-obsidian/80 text-neonGreen border border-neonGreen/40">AI Workflow</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonGreen transition-colors">SynthMind Enterprise RAG Studio</h3>
-              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                Private document intelligence platform enabling legal and engineering teams to query millions of indexed PDFs with verifiable citations.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Python</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">React</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Vector DB</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
-              <a href="https://example.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-neonPurple text-white hover:bg-violet-500 transition-colors">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold glass text-zinc-200 hover:border-neonGreen hover:text-neonGreen transition-colors">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="glass rounded-3xl overflow-hidden flex flex-col glass-hover reveal group">
-          <div class="relative h-52 overflow-hidden bg-zinc-900">
-            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80" alt="FleetCore Logistics" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-obsidian/80 text-neonPurple border border-neonPurple/40">IoT & Maps</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonPurple transition-colors">FleetCore Live Dispatch Engine</h3>
-              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                GPS fleet orchestration and AI route-optimization command center cutting last-mile delivery fuel costs by 22% across 4,500+ vehicles.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Flutter</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">JavaScript</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Firebase</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
-              <a href="https://example.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-neonPurple text-white hover:bg-violet-500 transition-colors">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold glass text-zinc-200 hover:border-neonGreen hover:text-neonGreen transition-colors">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 5 -->
-        <article class="glass rounded-3xl overflow-hidden flex flex-col glass-hover reveal group">
-          <div class="relative h-52 overflow-hidden bg-zinc-900">
-            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80" alt="VibeTalk Messenger" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-obsidian/80 text-neonGreen border border-neonGreen/40">Real-Time Comms</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonGreen transition-colors">ToscaChat Encrypted Messenger</h3>
-              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                Low-latency team messaging app featuring voice notes, threaded replies, read receipts, role-based group administration, and FCM push alerts.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Flutter</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Firestore</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Cloud Functions</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
-              <a href="https://example.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-neonPurple text-white hover:bg-violet-500 transition-colors">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold glass text-zinc-200 hover:border-neonGreen hover:text-neonGreen transition-colors">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 6 -->
-        <article class="glass rounded-3xl overflow-hidden flex flex-col glass-hover reveal group">
-          <div class="relative h-52 overflow-hidden bg-zinc-900">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="HyperCart Headless Commerce" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-            <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-semibold bg-obsidian/80 text-neonPurple border border-neonPurple/40">E-Commerce</span>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-display text-xl font-bold text-white group-hover:text-neonPurple transition-colors">HyperCart Edge Commerce</h3>
-              <p class="text-zinc-400 text-sm mt-2.5 leading-relaxed">
-                Edge-cached headless storefront engine built for flash-sale concurrency with 99/100 Lighthouse performance and one-click Stripe/QRIS checkout.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-4">
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">React</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Tailwind CSS</span>
-                <span class="text-xs px-2.5 py-1 rounded-md bg-white/5 text-zinc-300">Python API</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-white/10">
-              <a href="https://example.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold bg-neonPurple text-white hover:bg-violet-500 transition-colors">
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                <span>Live Demo</span>
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold glass text-zinc-200 hover:border-neonGreen hover:text-neonGreen transition-colors">
-                <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. SERVICES SECTION -->
-  <section id="services" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="text-neonPurple font-display text-sm font-semibold uppercase tracking-widest mb-2">What I Deliver</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">End-to-End Engineering Services</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-        <!-- Service 1 -->
-        <div class="glass rounded-3xl p-7 glass-hover border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-neonPurple/15 border border-neonPurple/30 flex items-center justify-center text-neonPurple mb-6">
-            <i data-lucide="code-2" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Web Development</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            High-speed SaaS platforms, admin consoles, and SEO-ready web apps engineered with React, modern JavaScript, and scalable Python backends.
+          <p class="text-wood-muted text-sm sm:text-base max-w-xl">
+            Pilih kategori favorit Anda dan tambahkan ke daftar estimasi pesanan untuk memudahkan pemesanan di meja.
           </p>
         </div>
 
-        <!-- Service 2 -->
-        <div class="glass rounded-3xl p-7 glass-hover border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-6">
-            <i data-lucide="smartphone" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Mobile App Flutter</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            Native-grade iOS and Android applications from a single codebase with smooth 60fps animations, offline sync, and real-time Firebase integration.
-          </p>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="glass rounded-3xl p-7 glass-hover border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-neonPurple/15 border border-neonPurple/30 flex items-center justify-center text-neonPurple mb-6">
-            <i data-lucide="figma" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">UI/UX Architecture</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            Conversion-focused interfaces, interactive prototypes, and tokenized design systems crafted for clarity, accessibility, and effortless usability.
-          </p>
-        </div>
-
-        <!-- Service 4 -->
-        <div class="glass rounded-3xl p-7 glass-hover border border-white/10">
-          <div class="w-12 h-12 rounded-2xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-6">
-            <i data-lucide="cloud-cog" class="w-6 h-6"></i>
-          </div>
-          <h3 class="font-display text-xl font-bold text-white mb-3">Cloud & DevOps</h3>
-          <p class="text-zinc-400 text-sm leading-relaxed">
-            Automated CI/CD pipelines, Docker orchestration, Firebase/GCP serverless scaling, security hardening, and zero-downtime production rollouts.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. TESTIMONIALS SECTION -->
-  <section id="testimonials" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-        <p class="text-neonGreen font-display text-sm font-semibold uppercase tracking-widest mb-2">Client Endorsements</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Trusted by Founders & Engineering Leaders</h2>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-8 reveal">
-        <!-- Testimonial 1 -->
-        <div class="glass rounded-3xl p-8 flex flex-col justify-between glass-hover">
-          <div>
-            <div class="flex items-center gap-1 text-neonGreen mb-5">
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-            </div>
-            <p class="text-zinc-300 text-sm leading-relaxed italic">
-              "Dyzz stepped into a critical architecture bottleneck and re-engineered our entire React and Python pipeline ahead of our Series A launch. His code quality and technical leadership are rare."
-            </p>
-          </div>
-          <div class="flex items-center gap-4 mt-8 pt-5 border-t border-white/10">
-            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Marcus Vance" class="w-12 h-12 rounded-full object-cover border border-neonPurple" />
-            <div>
-              <h4 class="font-display font-bold text-white text-sm">Marcus Vance</h4>
-              <p class="text-xs text-zinc-400">CEO & Co-Founder, PulseMetrics Inc.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 2 -->
-        <div class="glass rounded-3xl p-8 flex flex-col justify-between glass-hover">
-          <div>
-            <div class="flex items-center gap-1 text-neonGreen mb-5">
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-            </div>
-            <p class="text-zinc-300 text-sm leading-relaxed italic">
-              "Working with Dyzz felt like adding a seasoned CTO to our team. He delivered our Flutter fintech app on both stores in record time with rock-solid Firebase security rules."
-            </p>
-          </div>
-          <div class="flex items-center gap-4 mt-8 pt-5 border-t border-white/10">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" alt="Elena Rostova" class="w-12 h-12 rounded-full object-cover border border-neonGreen" />
-            <div>
-              <h4 class="font-display font-bold text-white text-sm">Elena Rostova</h4>
-              <p class="text-xs text-zinc-400">VP of Product, VaultPay Global</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="glass rounded-3xl p-8 flex flex-col justify-between glass-hover">
-          <div>
-            <div class="flex items-center gap-1 text-neonGreen mb-5">
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-              <i data-lucide="star" class="w-4 h-4 fill-neonGreen"></i>
-            </div>
-            <p class="text-zinc-300 text-sm leading-relaxed italic">
-              "Few developers combine deep backend rigor with an eye for refined UI/UX like Dyzz. Our conversion rate jumped 41% within three weeks of deploying his redesign."
-            </p>
-          </div>
-          <div class="flex items-center gap-4 mt-8 pt-5 border-t border-white/10">
-            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80" alt="David Chen" class="w-12 h-12 rounded-full object-cover border border-neonPurple" />
-            <div>
-              <h4 class="font-display font-bold text-white text-sm">David Chen</h4>
-              <p class="text-xs text-zinc-400">Founder & CEO, HyperCart Commerce</p>
-            </div>
-          </div>
+        <!-- Category Filter Buttons -->
+        <div id="category-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Menu">
+          <button
+            type="button"
+            data-category="Semua"
+            class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-terracotta text-cream-card shadow-warm transition-all"
+          >
+            Semua
+          </button>
+          <button
+            type="button"
+            data-category="Makanan Utama"
+            class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-card text-wood-dark border border-cream-border hover:border-terracotta transition-all"
+          >
+            Makanan Utama
+          </button>
+          <button
+            type="button"
+            data-category="Minuman & Kopi"
+            class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-card text-wood-dark border border-cream-border hover:border-terracotta transition-all"
+          >
+            Minuman &amp; Kopi
+          </button>
+          <button
+            type="button"
+            data-category="Camilan & Penutup"
+            class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-card text-wood-dark border border-cream-border hover:border-terracotta transition-all"
+          >
+            Camilan &amp; Penutup
+          </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 9. CONTACT SECTION -->
-  <section id="contact" class="py-24 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="glass rounded-3xl p-8 sm:p-12 lg:p-16 border border-white/10 relative overflow-hidden reveal">
-        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-neonPurple/20 blur-3xl pointer-events-none"></div>
+      <!-- Menu Grid + Desktop Sticky Order Summary -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Menu Items Grid (8 cols on lg) -->
+        <div id="menu-grid" class="lg:col-span-8 grid sm:grid-cols-2 gap-5">
+          <!-- Dirender dinamis oleh JavaScript -->
+        </div>
 
-        <div class="grid lg:grid-cols-12 gap-12 items-start">
-          <!-- Left Info & Social Links -->
-          <div class="lg:col-span-5 space-y-6">
-            <p class="text-neonGreen font-display text-sm font-semibold uppercase tracking-widest">Let's Build Together</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
-              Have a Bold Product Idea or Need a Lead Engineer?
-            </h2>
-            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-              Whether you're scaling an existing platform, launching a cross-platform mobile product, or seeking technical advisory—drop a message and I'll respond within 24 hours.
-            </p>
-
-            <div class="space-y-3 pt-2 text-sm text-zinc-300">
-              <div class="flex items-center gap-3">
-                <i data-lucide="mail" class="w-4 h-4 text-neonGreen"></i>
-                <span>hello@dyzz.dev</span>
+        <!-- Order Estimator Panel on Desktop (4 cols on lg) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 bg-cream-card border border-cream-border rounded-3xl p-6 shadow-editorial">
+          <div class="flex items-center justify-between pb-4 border-b border-cream-border">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-olive-soft text-olive-dark flex items-center justify-center">
+                <i data-lucide="receipt-text" class="w-4 h-4"></i>
               </div>
-              <div class="flex items-center gap-3">
-                <i data-lucide="map-pin" class="w-4 h-4 text-neonPurple"></i>
-                <span>Indonesia • Available Worldwide (Remote)</span>
-              </div>
-            </div>
-
-            <!-- Social Links: GitHub, LinkedIn, Instagram, WhatsApp -->
-            <div class="pt-4">
-              <p class="text-xs uppercase tracking-wider text-zinc-500 font-semibold mb-4">Direct Channels</p>
-              <div class="flex flex-wrap gap-3">
-                <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-neonPurple hover:text-neonPurple transition-all text-sm font-medium">
-                  <i data-lucide="github" class="w-4 h-4"></i>
-                  <span>GitHub</span>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-neonPurple hover:text-neonPurple transition-all text-sm font-medium">
-                  <i data-lucide="linkedin" class="w-4 h-4"></i>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-neonGreen hover:text-neonGreen transition-all text-sm font-medium">
-                  <i data-lucide="instagram" class="w-4 h-4"></i>
-                  <span>Instagram</span>
-                </a>
-                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="WhatsApp" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-neonGreen hover:text-neonGreen transition-all text-sm font-medium">
-                  <i data-lucide="message-circle" class="w-4 h-4"></i>
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Contact Form -->
-          <div class="lg:col-span-7">
-            <form id="contact-form" class="space-y-5">
-              <div class="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Your Name</label>
-                  <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-neonPurple transition-colors" />
-                </div>
-                <div>
-                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Email Address</label>
-                  <input type="email" id="email" required placeholder="john@company.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-neonPurple transition-colors" />
-                </div>
-              </div>
-
               <div>
-                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Project Brief / Message</label>
-                <textarea id="message" rows="5" required placeholder="Tell me about your timeline, goals, and technical scope..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-neonGreen transition-colors resize-none"></textarea>
+                <h3 class="font-display text-lg font-bold text-wood-dark leading-tight">Estimasi Pesanan</h3>
+                <p class="text-xs text-wood-muted">Tersimpan otomatis di browser</p>
               </div>
+            </div>
+            <button
+              id="clear-cart-desktop-btn"
+              type="button"
+              class="text-xs font-semibold text-terracotta hover:text-terracotta-dark hidden"
+            >
+              Kosongkan
+            </button>
+          </div>
 
-              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-semibold bg-gradient-to-r from-neonPurple to-violet-600 text-white shadow-purpleGlow hover:opacity-95 transition-all duration-300 hover:-translate-y-0.5">
-                <span>Send Inquiry</span>
-                <i data-lucide="send" class="w-4 h-4"></i>
-              </button>
+          <div id="desktop-cart-items" class="my-4 space-y-3 max-h-72 overflow-y-auto pr-1">
+            <!-- Isi keranjang dirender lewat JS -->
+          </div>
 
-              <p id="form-feedback" class="hidden text-sm text-neonGreen font-medium pt-2"></p>
-            </form>
+          <div class="pt-4 border-t border-cream-border space-y-2 text-sm">
+            <div class="flex justify-between text-wood-muted">
+              <span>Subtotal</span>
+              <span id="desktop-subtotal">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-wood-muted">
+              <span>Layanan &amp; Pajak (10%)</span>
+              <span id="desktop-tax">Rp 0</span>
+            </div>
+            <div class="flex justify-between font-bold text-wood-dark text-base pt-2 border-t border-dashed border-cream-border">
+              <span>Perkiraan Total</span>
+              <span id="desktop-total" class="text-terracotta font-display text-lg">Rp 0</span>
+            </div>
+          </div>
+
+          <a
+            href="#reservasi"
+            class="mt-5 w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-olive hover:bg-olive-dark text-cream-card text-sm font-semibold transition-all"
+          >
+            <span>Lanjut ke Reservasi Meja</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. KEUNGGULAN & SUASANA RUMAH MAKAN                       -->
+  <!-- ========================================================= -->
+  <section id="suasana" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Visual Gallery -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="rounded-3xl overflow-hidden border border-cream-border shadow-editorial aspect-[3/4]">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+              alt="Sudut meja kayu hangat dan tanaman hijau di rumah makan"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/600x800/EFE8DA/6E4730?text=Ruang+Santai'"
+            />
+          </div>
+          <div class="space-y-4">
+            <div class="rounded-3xl overflow-hidden border border-cream-border shadow-editorial aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
+                alt="Penyajian hidangan hangat dengan rempah segar"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/600x450/F4E4DC/944528?text=Hidangan+Hangat'"
+              />
+            </div>
+            <div class="bg-olive text-cream-card rounded-3xl p-5 shadow-editorial">
+              <p class="font-display text-lg font-bold leading-snug">
+                "Tenang untuk obrolan keluarga, nyaman juga untuk bekerja santai."
+              </p>
+              <p class="text-xs text-cream-soft/80 mt-2">— Ruang Makan Utama &amp; Teras Zaitun</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillars / Keunggulan -->
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-olive">Keunggulan &amp; Suasana</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-dark leading-tight">
+            Dirancang Seperti Ruang Makan Keluarga yang Penuh Perhatian
+          </h2>
+          <p class="text-wood-muted text-sm sm:text-base leading-relaxed">
+            Setiap sudut ruang memadukan kayu jati hangat, pencahayaan lembut, dan aroma rempah yang menenangkan—baik saat makan siang bersama rekan kerja maupun makan malam istimewa.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-cream-card border border-cream-border rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-3">
+                <i data-lucide="leaf" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-wood-dark text-base">Bahan Segar Tiap Pagi</h3>
+              <p class="text-xs text-wood-muted mt-1.5 leading-relaxed">
+                Sayur, rempah, dan hasil laut dipilih langsung dari pemasok lokal setiap hari.
+              </p>
+            </div>
+
+            <div class="bg-cream-card border border-cream-border rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-olive-soft text-olive-dark flex items-center justify-center mb-3">
+                <i data-lucide="armchair" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-wood-dark text-base">Sudut Nyaman &amp; Teduh</h3>
+              <p class="text-xs text-wood-muted mt-1.5 leading-relaxed">
+                Pilihan area indoor ber-AC maupun teras taman berangin sepoi dengan jarak meja lega.
+              </p>
+            </div>
+
+            <div class="bg-cream-card border border-cream-border rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center mb-3">
+                <i data-lucide="coffee" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-wood-dark text-base">Roastery &amp; Racikan Botani</h3>
+              <p class="text-xs text-wood-muted mt-1.5 leading-relaxed">
+                Kopi nusantara diseduh presisi serta minuman rempah dan teh herbal tanpa pemanis buatan berlebih.
+              </p>
+            </div>
+
+            <div class="bg-cream-card border border-cream-border rounded-2xl p-5">
+              <div class="w-10 h-10 rounded-xl bg-olive-soft text-olive-dark flex items-center justify-center mb-3">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-display font-bold text-wood-dark text-base">Ramah Keluarga &amp; Rombongan</h3>
+              <p class="text-xs text-wood-muted mt-1.5 leading-relaxed">
+                Tersedia kursi anak, meja panjang keluarga, dan opsi pre-order agar hidangan siap tepat waktu.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
-      <a href="#home" class="font-display text-xl font-bold text-white">
-        DYZZ<span class="text-neonGreen">.</span>
-      </a>
-      <p>© 2026 Dyzz Engineering. All rights reserved.</p>
-      <p class="text-xs">Built with precision • Obsidian, Neon Purple & Emerald</p>
+  <!-- ========================================================= -->
+  <!-- 5. JAM BUKA & LOKASI                                      -->
+  <!-- ========================================================= -->
+  <section id="lokasi" class="py-16 sm:py-24 bg-cream-soft/75 border-y border-cream-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold text-terracotta">Kunjungi Kami</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-dark mt-1">
+          Jam Buka &amp; Lokasi Rumah Makan
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Jam Buka & Alamat Card (5 cols) -->
+        <div class="lg:col-span-5 bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-8 shadow-editorial flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-wood-dark text-base">Alamat</h3>
+                <p class="text-sm text-wood-muted mt-1 leading-relaxed">
+                  Jl. PB. Sudirman No. 84, Patokan, Kec. Situbondo, Kabupaten Situbondo, Jawa Timur
+                </p>
+                <p class="text-xs text-olive-dark font-medium mt-1.5">
+                  Parkir luas untuk mobil &amp; motor tersedia di halaman depan.
+                </p>
+              </div>
+            </div>
+
+            <div class="editorial-rule"></div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-olive-soft text-olive-dark flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div class="w-full">
+                <h3 class="font-display font-bold text-wood-dark text-base mb-2">Jam Operasional</h3>
+                <ul class="space-y-2 text-sm">
+                  <li class="flex justify-between text-wood-muted">
+                    <span>Senin – Kamis</span>
+                    <span class="font-semibold text-wood-dark">09.00 – 21.30 WIB</span>
+                  </li>
+                  <li class="flex justify-between text-wood-muted">
+                    <span>Jum’at</span>
+                    <span class="font-semibold text-wood-dark">10.00 – 22.00 WIB</span>
+                  </li>
+                  <li class="flex justify-between text-wood-muted">
+                    <span>Sabtu – Minggu &amp; Libur</span>
+                    <span class="font-semibold text-terracotta">08.30 – 22.30 WIB</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-cream-border flex flex-wrap items-center justify-between gap-3 text-sm">
+            <span class="text-wood-muted">Reservasi / Tanya Menu:</span>
+            <a href="tel:+6281234567890" class="font-semibold text-wood-dark hover:text-terracotta transition">
+              +62 812-3456-7890
+            </a>
+          </div>
+        </div>
+
+        <!-- Peta Interaktif Ringkas (7 cols) -->
+        <div class="lg:col-span-7 bg-cream-card border border-cream-border rounded-3xl overflow-hidden shadow-editorial flex flex-col">
+          <div class="relative flex-1 min-h-[280px] sm:min-h-[340px] bg-olive-soft/60">
+            <iframe
+              title="Peta Lokasi Dapur Zaitun Situbondo"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=113.985%2C-7.725%2C114.025%2C-7.695&amp;layer=mapnik&amp;marker=-7.706%2C114.006"
+              class="w-full h-full border-0 min-h-[280px] sm:min-h-[340px]"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="px-6 py-4 bg-cream-card border-t border-cream-border flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-wood-muted">
+              Akses mudah dari pusat kota Situbondo.
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Situbondo+Jawa+Timur"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-terracotta hover:text-terracotta-dark"
+            >
+              <span>Buka di Google Maps</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. FORMULIR RESERVASI MEJA INTERAKTIF                      -->
+  <!-- ========================================================= -->
+  <section id="reservasi" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-cream-card border border-cream-border rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-editorial">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p class="text-xs uppercase tracking-[0.2em] font-semibold text-olive">Pemesanan Tempat</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-dark mt-1">
+            Reservasi Meja Anda
+          </h2>
+          <p class="text-wood-muted text-sm sm:text-base mt-2">
+            Amankan meja terbaik untuk keluarga, pertemuan santai, atau makan malam. Estimasi pesanan di keranjang Anda juga dapat disertakan otomatis.
+          </p>
+        </div>
+
+        <form id="reservation-form" class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="res-name" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+              Nama Lengkap *
+            </label>
+            <input
+              type="text"
+              id="res-name"
+              required
+              placeholder="Contoh: Nabila Kusuma"
+              class="w-full px-4 py-3 rounded-xl bg-cream-base border border-cream-border text-wood-dark placeholder-wood-muted/60 focus:outline-none focus:border-terracotta transition"
+            />
+          </div>
+
+          <div>
+            <label for="res-phone" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+              Nomor WhatsApp / Telepon *
+            </label>
+            <input
+              type="tel"
+              id="res-phone"
+              required
+              placeholder="Contoh: 081234567890"
+              class="w-full px-4 py-3 rounded-xl bg-cream-base border border-cream-border text-wood-dark placeholder-wood-muted/60 focus:outline-none focus:border-terracotta transition"
+            />
+          </div>
+
+          <div>
+            <label for="res-date" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+              Tanggal Kunjungan *
+            </label>
+            <input
+              type="date"
+              id="res-date"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-cream-base border border-cream-border text-wood-dark focus:outline-none focus:border-terracotta transition"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="res-time" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+                Jam Kedatangan *
+              </label>
+              <select
+                id="res-time"
+                required
+                class="w-full px-3.5 py-3 rounded-xl bg-cream-base border border-cream-border text-wood-dark focus:outline-none focus:border-terracotta transition"
+              >
+                <option value="11:30">11:30 WIB</option>
+                <option value="12:30" selected>12:30 WIB</option>
+                <option value="13:30">13:30 WIB</option>
+                <option value="16:30">16:30 WIB</option>
+                <option value="18:30">18:30 WIB</option>
+                <option value="19:30">19:30 WIB</option>
+                <option value="20:30">20:30 WIB</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="res-guests" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+                Jumlah Tamu *
+              </label>
+              <select
+                id="res-guests"
+                required
+                class="w-full px-3.5 py-3 rounded-xl bg-cream-base border border-cream-border text-wood-dark focus:outline-none focus:border-terracotta transition"
+              >
+                <option value="2 Orang">2 Orang</option>
+                <option value="4 Orang" selected>4 Orang</option>
+                <option value="6 Orang">6 Orang</option>
+                <option value="8+ Orang (Keluarga)">8+ Orang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="res-area" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+              Preferensi Area Duduk
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-cream-base border border-cream-border cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta-soft/50 transition">
+                <input type="radio" name="resArea" value="Ruang Utama (Sejuk)" checked class="accent-terracotta" />
+                <span class="text-sm font-medium text-wood-dark">Ruang Utama (Sejuk)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-cream-base border border-cream-border cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta-soft/50 transition">
+                <input type="radio" name="resArea" value="Teras Zaitun (Semi-Outdoor)" class="accent-terracotta" />
+                <span class="text-sm font-medium text-wood-dark">Teras Zaitun</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-cream-base border border-cream-border cursor-pointer has-[:checked]:border-terracotta has-[:checked]:bg-terracotta-soft/50 transition">
+                <input type="radio" name="resArea" value="Sudut Keluarga" class="accent-terracotta" />
+                <span class="text-sm font-medium text-wood-dark">Sudut Keluarga</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="res-notes" class="block text-xs font-semibold uppercase tracking-wider text-wood-dark mb-2">
+              Catatan Tambahan (Opsional)
+            </label>
+            <textarea
+              id="res-notes"
+              rows="3"
+              placeholder="Misal: butuh baby chair, alergi kacang, atau ingin hidangan disiapkan saat tiba..."
+              class="w-full px-4 py-3 rounded-xl bg-cream-base border border-cream-border text-wood-dark placeholder-wood-muted/60 focus:outline-none focus:border-terracotta transition resize-none"
+            ></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+            <p id="res-cart-hint" class="text-xs text-wood-muted">
+              Belum ada item di estimasi pesanan. Anda tetap bisa reservasi meja langsung.
+            </p>
+            <button
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-cream-card font-semibold text-sm sm:text-base shadow-warm transition-all shrink-0"
+            >
+              <span>Konfirmasi Reservasi</span>
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Instant Confirmation Banner -->
+        <div
+          id="reservation-confirmation"
+          class="hidden mt-8 rounded-2xl bg-olive-soft border border-olive/30 p-5 sm:p-6 text-wood-dark animate-card"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-olive text-cream-card flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="badge-check" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-lg font-bold text-olive-dark">Reservasi Meja Tercatat!</h3>
+                <span id="confirm-code" class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream-card border border-olive/20 text-olive-dark"></span>
+              </div>
+              <p id="confirm-summary" class="text-sm text-wood-dark leading-relaxed"></p>
+              <p id="confirm-preorders" class="text-xs text-wood-muted pt-1"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER                                                    -->
+  <!-- ========================================================= -->
+  <footer class="bg-wood-dark text-cream-base py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-full bg-terracotta text-cream-card flex items-center justify-center font-display font-bold">
+          Z
+        </span>
+        <span class="font-display text-lg font-bold">Dapur Zaitun</span>
+      </div>
+      <p class="text-cream-soft/75 text-xs sm:text-sm text-center">
+        Sajian hangat nusantara, seduhan menenangkan, dan meja yang selalu menanti.
+      </p>
+      <p class="text-cream-soft/60 text-xs">© 2026 Dapur Zaitun</p>
     </div>
   </footer>
 
-  <!-- INTERACTIVE SCRIPTS -->
-  <script>
-    // 1. Initialize Lucide Icons
-    lucide.createIcons();
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER CART DRAWER (HP & TABLET / AKSES CEPAT)        -->
+  <!-- ========================================================= -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 bg-wood-dark/50 backdrop-blur-xs hidden transition-opacity">
+    <div
+      id="cart-drawer"
+      class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-card border-l border-cream-border shadow-2xl flex flex-col justify-between translate-x-full transition-transform duration-300"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Keranjang Pesanan"
+    >
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-cream-border flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-wood-dark">Keranjang Pesanan</h3>
+          <p class="text-xs text-wood-muted">Disimpan otomatis di perangkat Anda</p>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          aria-label="Tutup Keranjang"
+          class="p-2 rounded-xl bg-cream-base hover:bg-cream-soft border border-cream-border text-wood-dark transition"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-    // 2. Mobile Menu Toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
+      <!-- Drawer Items -->
+      <div id="drawer-cart-items" class="flex-1 overflow-y-auto p-6 space-y-3">
+        <!-- Dirender lewat JS -->
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-cream-border bg-cream-base/70 space-y-3">
+        <div class="flex justify-between text-sm text-wood-muted">
+          <span>Subtotal</span>
+          <span id="drawer-subtotal">Rp 0</span>
+        </div>
+        <div class="flex justify-between text-sm text-wood-muted">
+          <span>Layanan &amp; Pajak (10%)</span>
+          <span id="drawer-tax">Rp 0</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-cream-border">
+          <span class="font-semibold text-wood-dark">Estimasi Total</span>
+          <span id="drawer-total" class="font-display text-xl font-bold text-terracotta">Rp 0</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button
+            id="clear-cart-drawer-btn"
+            type="button"
+            class="py-3 px-4 rounded-xl bg-cream-card hover:bg-cream-soft border border-cream-border text-wood-dark text-sm font-semibold transition"
+          >
+            Kosongkan
+          </button>
+          <a
+            id="drawer-reserve-link"
+            href="#reservasi"
+            class="py-3 px-4 rounded-xl bg-terracotta hover:bg-terracotta-dark text-cream-card text-sm font-semibold text-center transition shadow-warm"
+          >
+            Reservasi Meja
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: DATA MENU, FILTER, LOCALSTORAGE CART & RESERVASI -->
+  <!-- ========================================================= -->
+  <script>
+    const CART_STORAGE_KEY = 'dapur_zaitun_cart_v1';
+
+    const MENU_ITEMS = [
+      {
+        id: 'iga-bakar-madu',
+        name: 'Iga Bakar Madu Rempah',
+        category: 'Makanan Utama',
+        price: 68000,
+        desc: 'Iga sapi empuk dipanggang perlahan dengan olesan madu hutan, ketumbar sangrai, dan sambal bawang.',
+        tag: 'Terfavorit',
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'ayam-panggang-zaitun',
+        name: 'Ayam Kampung Panggang Kecombrang',
+        category: 'Makanan Utama',
+        price: 46000,
+        desc: 'Potongan ayam kampung harum serai dan irisan kecombrang segar, disajikan dengan lalapan serta nasi hangat.',
+        tag: 'Rasa Rumahan',
+        image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'nasi-goreng-kecombrang',
+        name: 'Nasi Goreng Kecombrang Asap',
+        category: 'Makanan Utama',
+        price: 38000,
+        desc: 'Nasi goreng wajan panas beraroma asap tipis dengan suwiran ayam, telur mata sapi, dan acar segar.',
+        tag: 'Wajan Panas',
+        image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'kopi-susu-gula-aren',
+        name: 'Kopi Susu Gula Aren Sangrai',
+        category: 'Minuman & Kopi',
+        price: 24000,
+        desc: 'Espresso arabika nusantara berpadu susu segar dan gula aren cair yang manisnya lembut.',
+        tag: 'House Blend',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'es-teh-serai-lemon',
+        name: 'Es Teh Serai & Jeruk Nipis',
+        category: 'Minuman & Kopi',
+        price: 18000,
+        desc: 'Teh hitam seduhan segar dengan aroma batang serai geprek dan perasan jeruk nipis yang menyegarkan.',
+        tag: 'Segar',
+        image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'wedang-jahe-zaitun',
+        name: 'Wedang Jahe Merah & Madu',
+        category: 'Minuman & Kopi',
+        price: 21000,
+        desc: 'Jahe merah bakar hangat dengan kayu manis dan madu murni—pas untuk menemani cuaca sore.',
+        tag: 'Hangat',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'tahu-walik-sambal-kecap',
+        name: 'Tahu Walik Renyah Isi Ayam',
+        category: 'Camilan & Penutup',
+        price: 22000,
+        desc: 'Tahu renyah di luar dan lembut di dalam dengan isian gurih, disajikan bersama sambal kecap rawit.',
+        tag: 'Teman Ngobrol',
+        image: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'pisang-bakar-karamel',
+        name: 'Pisang Tanduk Bakar Gula Aren',
+        category: 'Camilan & Penutup',
+        price: 23000,
+        desc: 'Pisang tanduk panggang berbalut saus gula aren karamel, taburan keju parut, dan wijen sangrai.',
+        tag: 'Penutup Manis',
+        image: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    let activeCategory = 'Semua';
+    let cart = loadCart();
+
+    function formatRupiah(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (err) {
+        console.warn('Gagal menyimpan keranjang ke localStorage:', err);
+      }
+    }
+
+    function getItemQuantity(itemId) {
+      const found = cart.find((entry) => entry.id === itemId);
+      return found ? found.qty : 0;
+    }
+
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+
+      const existing = cart.find((entry) => entry.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: 1
+        });
+      }
+      saveCart();
+      renderAll();
+    }
+
+    function updateQty(itemId, delta) {
+      const index = cart.findIndex((entry) => entry.id === itemId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      renderAll();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderAll();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered =
+        activeCategory === 'Semua'
+          ? MENU_ITEMS
+          : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const qty = getItemQuantity(item.id);
+          return `
+            <article class="bg-cream-card border border-cream-border rounded-3xl overflow-hidden shadow-editorial flex flex-col justify-between hover:border-terracotta/50 transition-all animate-card">
+              <div>
+                <div class="relative aspect-[16/10] overflow-hidden bg-cream-soft">
+                  <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/600x375/EFE8DA/6E4730?text=Menu+Dapur+Zaitun'"
+                  />
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cream-card/95 text-wood-dark text-[11px] font-semibold border border-cream-border">
+                    ${item.tag}
+                  </span>
+                </div>
+
+                <div class="p-5">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display text-lg font-bold text-wood-dark leading-snug">
+                      ${item.name}
+                    </h3>
+                    <span class="font-display font-bold text-terracotta text-base shrink-0">
+                      ${formatRupiah(item.price)}
+                    </span>
+                  </div>
+                  <p class="text-[11px] uppercase tracking-wider font-semibold text-olive mt-1">
+                    ${item.category}
+                  </p>
+                  <p class="text-xs sm:text-sm text-wood-muted mt-2.5 leading-relaxed">
+                    ${item.desc}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-5 pb-5 pt-2">
+                ${
+                  qty > 0
+                    ? `
+                      <div class="flex items-center justify-between bg-cream-base border border-cream-border rounded-xl p-1.5">
+                        <button
+                          type="button"
+                          onclick="updateQty('${item.id}', -1)"
+                          aria-label="Kurangi jumlah ${item.name}"
+                          class="w-9 h-9 rounded-lg bg-cream-card hover:bg-cream-soft border border-cream-border text-wood-dark flex items-center justify-center font-bold transition"
+                        >
+                          <i data-lucide="minus" class="w-4 h-4"></i>
+                        </button>
+                        <span class="text-sm font-bold text-wood-dark">
+                          ${qty} di pesanan
+                        </span>
+                        <button
+                          type="button"
+                          onclick="updateQty('${item.id}', 1)"
+                          aria-label="Tambah jumlah ${item.name}"
+                          class="w-9 h-9 rounded-lg bg-terracotta hover:bg-terracotta-dark text-cream-card flex items-center justify-center font-bold transition"
+                        >
+                          <i data-lucide="plus" class="w-4 h-4"></i>
+                        </button>
+                      </div>
+                    `
+                    : `
+                      <button
+                        type="button"
+                        onclick="addToCart('${item.id}')"
+                        class="w-full py-2.5 px-4 rounded-xl bg-cream-base hover:bg-terracotta text-wood-dark hover:text-cream-card border border-cream-border hover:border-terracotta text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all"
+                      >
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Tambah ke Pesanan</span>
+                      </button>
+                    `
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function renderCartSummary() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const tax = Math.round(subtotal * 0.1);
+      const grandTotal = subtotal + tax;
+
+      document.getElementById('cart-badge').textContent = totalCount;
+
+      const emptyMarkup = `
+        <div class="text-center py-8 px-4 rounded-2xl bg-cream-base/80 border border-dashed border-cream-border">
+          <i data-lucide="utensils" class="w-7 h-7 text-wood-muted/60 mx-auto mb-2"></i>
+          <p class="text-sm font-semibold text-wood-dark">Belum ada hidangan dipilih</p>
+          <p class="text-xs text-wood-muted mt-1">Tekan "Tambah ke Pesanan" pada menu untuk menghitung estimasi biaya.</p>
+        </div>
+      `;
+
+      const itemsMarkup = cart
+        .map(
+          (item) => `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-cream-base border border-cream-border">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold text-wood-dark truncate">${item.name}</p>
+              <p class="text-xs text-wood-muted">${formatRupiah(item.price)} × ${item.qty}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="updateQty('${item.id}', -1)"
+                aria-label="Kurangi ${item.name}"
+                class="w-7 h-7 rounded-lg bg-cream-card border border-cream-border text-wood-dark flex items-center justify-center hover:bg-cream-soft"
+              >
+                <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+              </button>
+              <span class="w-5 text-center text-xs font-bold text-wood-dark">${item.qty}</span>
+              <button
+                type="button"
+                onclick="updateQty('${item.id}', 1)"
+                aria-label="Tambah ${item.name}"
+                class="w-7 h-7 rounded-lg bg-olive text-cream-card flex items-center justify-center hover:bg-olive-dark"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('desktop-cart-items').innerHTML = cart.length ? itemsMarkup : emptyMarkup;
+      document.getElementById('drawer-cart-items').innerHTML = cart.length ? itemsMarkup : emptyMarkup;
+
+      document.getElementById('desktop-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('desktop-tax').textContent = formatRupiah(tax);
+      document.getElementById('desktop-total').textContent = formatRupiah(grandTotal);
+
+      document.getElementById('drawer-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('drawer-tax').textContent = formatRupiah(tax);
+      document.getElementById('drawer-total').textContent = formatRupiah(grandTotal);
+
+      document.getElementById('clear-cart-desktop-btn').classList.toggle('hidden', cart.length === 0);
+
+      const hintEl = document.getElementById('res-cart-hint');
+      if (cart.length > 0) {
+        hintEl.innerHTML = `Estimasi pesanan tersertakan: <strong class="text-wood-dark">${totalCount} item (${formatRupiah(grandTotal)})</strong>.`;
+      } else {
+        hintEl.textContent = 'Belum ada item di estimasi pesanan. Anda tetap bisa reservasi meja langsung.';
+      }
+    }
+
+    function renderAll() {
+      renderMenu();
+      renderCartSummary();
+      lucide.createIcons();
+    }
+
+    // Category filter click listeners
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.remove('active', 'bg-terracotta', 'text-cream-card', 'shadow-warm');
+          b.classList.add('bg-cream-card', 'text-wood-dark', 'border', 'border-cream-border');
+        });
+        btn.classList.add('active', 'bg-terracotta', 'text-cream-card', 'shadow-warm');
+        btn.classList.remove('bg-cream-card', 'text-wood-dark', 'border', 'border-cream-border');
+        renderMenu();
+        lucide.createIcons();
+      });
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileBtn.addEventListener('click', () => {
+    mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    // 3. Auto-Typing Hero Role Animation
-    const roles = [
-      'Web Developer',
-      'Mobile Developer',
-      'Cloud Engineer',
-      'UI/UX Designer'
-    ];
-    const typedEl = document.getElementById('typed-role');
-    let roleIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-
-    function typeLoop() {
-      const current = roles[roleIdx];
-      if (!isDeleting) {
-        typedEl.textContent = current.substring(0, charIdx + 1);
-        charIdx++;
-        if (charIdx === current.length) {
-          isDeleting = true;
-          setTimeout(typeLoop, 1700);
-          return;
-        }
-      } else {
-        typedEl.textContent = current.substring(0, charIdx - 1);
-        charIdx--;
-        if (charIdx === 0) {
-          isDeleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-        }
-      }
-      setTimeout(typeLoop, isDeleting ? 45 : 85);
-    }
-    typeLoop();
-
-    // 4. Scroll Reveal & Skill Progress Bar Animation
-    const revealEls = document.querySelectorAll('.reveal');
-    const skillFills = document.querySelectorAll('.skill-fill');
-    let skillsAnimated = false;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-
-          if (entry.target.id === 'skills-grid' && !skillsAnimated) {
-            skillsAnimated = true;
-            skillFills.forEach(bar => {
-              bar.style.width = bar.getAttribute('data-width');
-            });
-          }
-        }
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
       });
-    }, { threshold: 0.15 });
+    });
 
-    revealEls.forEach(el => observer.observe(el));
+    // Slide-over Cart Drawer controls
+    const backdrop = document.getElementById('cart-drawer-backdrop');
+    const drawer = document.getElementById('cart-drawer');
 
-    // 5. Instant CV Download Generator (Clean Executive Text Summary)
-    function downloadCV() {
-      const cvContent = `DYZZ — SENIOR FULL-STACK DEVELOPER & CLOUD ENGINEER
-Experience: 8+ Years (2017 - 2026) | 120+ Projects | 50+ Clients
-Email: hello@dyzz.dev | Web: https://dyzz.dev
-
-CORE SKILLS
-- HTML5 / CSS3 / Tailwind CSS: 95%
-- JavaScript / TypeScript: 92%
-- Flutter & Dart: 90%
-- React & Next.js: 90%
-- Firebase & Cloud Architecture: 89%
-- Python (FastAPI / Django): 88%
-
-EXPERIENCE
-- 2023 - Present : Lead Full-Stack Developer @ AetherCloud Technologies
-- 2020 - 2023    : Senior Front-End Developer @ NexaPay Digital
-- 2018 - 2020    : Full-Stack Developer @ Vortex Labs Studio
-- 2017 - 2018    : Junior Web Developer @ Kinetik Digital Agency
-`;
-      const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Dyzz_Senior_FullStack_Developer_CV.txt';
-      a.click();
-      URL.revokeObjectURL(url);
+    function openCartDrawer() {
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
     }
 
-    // 6. Contact Form Submission Feedback
-    const contactForm = document.getElementById('contact-form');
-    const feedback = document.getElementById('form-feedback');
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const sender = document.getElementById('name').value.trim();
-      feedback.textContent = `Thank you, ${sender}. Your message has been received — Dyzz will get back to you within 24 hours.`;
-      feedback.classList.remove('hidden');
-      contactForm.reset();
+    function closeCartDrawer() {
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 280);
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+    document.getElementById('drawer-reserve-link').addEventListener('click', closeCartDrawer);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeCartDrawer();
     });
+
+    document.getElementById('clear-cart-desktop-btn').addEventListener('click', clearCart);
+    document.getElementById('clear-cart-drawer-btn').addEventListener('click', clearCart);
+
+    // Default reservation date to tomorrow
+    const dateInput = document.getElementById('res-date');
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.value = tomorrow.toISOString().split('T')[0];
+    dateInput.min = new Date().toISOString().split('T')[0];
+
+    // Reservation form submission with instant confirmation
+    const reservationForm = document.getElementById('reservation-form');
+    const confirmationBox = document.getElementById('reservation-confirmation');
+
+    reservationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('res-name').value.trim();
+      const phone = document.getElementById('res-phone').value.trim();
+      const dateVal = document.getElementById('res-date').value;
+      const timeVal = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+      const area = document.querySelector('input[name="resArea"]:checked')?.value || 'Ruang Utama';
+      const notes = document.getElementById('res-notes').value.trim();
+
+      const formattedDate = new Date(dateVal + 'T00:00:00').toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const code = 'DZ-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('confirm-code').textContent = `Kode #${code}`;
+
+      document.getElementById('confirm-summary').textContent =
+        `Terima kasih, ${name} (${phone}). Meja untuk ${guests} di area ${area} telah kami catat pada ${formattedDate} pukul ${timeVal} WIB${notes ? ` — Catatan: "${notes}".` : '.'}`;
+
+      const preordersEl = document.getElementById('confirm-preorders');
+      if (cart.length > 0) {
+        const listText = cart.map((i) => `${i.name} (${i.qty}×)`).join(', ');
+        const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const total = subtotal + Math.round(subtotal * 0.1);
+        preordersEl.textContent = `Estimasi pre-order tersimpan: ${listText} • Perkiraan total: ${formatRupiah(total)}.`;
+      } else {
+        preordersEl.textContent = 'Belum ada item pre-order yang dilampirkan; Anda dapat memesan langsung saat tiba.';
+      }
+
+      confirmationBox.classList.remove('hidden');
+      confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    // Initial render
+    renderAll();
   </script>
 </body>
 </html>
